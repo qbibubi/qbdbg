@@ -2,10 +2,12 @@
 
 #include "../os/os.h"
 
-dbg_result_t dbg_continue(dbg_t *dbg) {
+dbg_result_t dbg_continue(dbg_t* dbg)
+{
     assert(dbg != NULL);
 
-    if (os_continue(dbg->pid, 0) != OS_OK) {
+    if (os_continue(dbg->pid, 0) != OS_OK)
+    {
         return DBG_ERR_CONTINUE;
     }
 
@@ -14,10 +16,12 @@ dbg_result_t dbg_continue(dbg_t *dbg) {
     return DBG_OK;
 }
 
-dbg_result_t dbg_single_step(dbg_t *dbg) {
+dbg_result_t dbg_single_step(dbg_t* dbg)
+{
     assert(dbg != NULL);
 
-    if (os_single_step(dbg->pid) != OS_OK) {
+    if (os_single_step(dbg->pid) != OS_OK)
+    {
         return DBG_ERR_SINGLE_STEP;
     }
 
@@ -25,4 +29,3 @@ dbg_result_t dbg_single_step(dbg_t *dbg) {
 
     return DBG_OK;
 }
-
